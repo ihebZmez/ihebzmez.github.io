@@ -1,0 +1,138 @@
+import {UserIcon} from '@sanity/icons/User'
+import {defineArrayMember, defineField, defineType} from 'sanity'
+
+import {urlField} from '../objects/fields'
+
+export const profile = defineType({
+  name: 'profile',
+  title: 'Profile',
+  type: 'document',
+  icon: UserIcon,
+  groups: [
+    {name: 'identity', title: 'Identity', default: true},
+    {name: 'about', title: 'About'},
+    {name: 'contact', title: 'Contact & links'},
+    {name: 'hero', title: 'Hero'},
+  ],
+  fields: [
+    defineField({
+      name: 'fullName',
+      title: 'Full name',
+      type: 'string',
+      group: 'identity',
+      validation: (rule) => rule.required().max(80),
+    }),
+    defineField({
+      name: 'headline',
+      title: 'Professional title',
+      type: 'string',
+      group: 'identity',
+      description: 'Shown under your name, e.g. "Full-Stack Developer | Software Solutions & DevOps Engineer".',
+      validation: (rule) => rule.required().max(120),
+    }),
+    defineField({
+      name: 'roles',
+      title: 'Roles',
+      type: 'array',
+      group: 'identity',
+      of: [defineArrayMember({type: 'string'})],
+      description: 'Short role labels that rotate in the hero (e.g. "Full-Stack Developer").',
+      validation: (rule) => rule.max(8).unique(),
+    }),
+    defineField({
+      name: 'location',
+      title: 'Location',
+      type: 'string',
+      group: 'identity',
+      description: 'City / country, or "Remote".',
+    }),
+    defineField({
+      name: 'profileImage',
+      title: 'Profile image',
+      type: 'imageWithAlt',
+      group: 'identity',
+    }),
+    defineField({
+      name: 'intro',
+      title: 'Short introduction',
+      type: 'text',
+      rows: 4,
+      group: 'hero',
+      description: 'Two or three sentences displayed in the hero section.',
+      validation: (rule) => rule.max(400),
+    }),
+    defineField({
+      name: 'availability',
+      title: 'Availability',
+      type: 'object',
+      group: 'hero',
+      description: 'Status badge displayed in the navigation and hero.',
+      fields: [
+        defineField({
+          name: 'isAvailable',
+          title: 'Show availability badge',
+          type: 'boolean',
+          initialValue: true,
+        }),
+        defineField({
+          name: 'label',
+          title: 'Label',
+          type: 'string',
+          initialValue: 'Available for opportunities',
+          validation: (rule) => rule.max(48),
+        }),
+      ],
+    }),
+    defineField({
+      name: 'stats',
+      title: 'Professional statistics',
+      type: 'array',
+      group: 'hero',
+      of: [defineArrayMember({type: 'stat'})],
+      description: 'Optional. Only add figures that are accurate and verifiable. Hidden when empty.',
+      validation: (rule) => rule.max(4),
+    }),
+    defineField({
+      name: 'biography',
+      title: 'Biography',
+      type: 'richText',
+      group: 'about',
+      description: 'Longer professional biography (used for the "About" block).',
+    }),
+    defineField({
+      name: 'cv',
+      title: 'CV / Résumé (PDF)',
+      type: 'file',
+      group: 'about',
+      options: {accept: 'application/pdf'},
+      description: 'The "Download CV" button is hidden until a file is uploaded.',
+    }),
+    defineField({
+      name: 'email',
+      title: 'Email',
+      type: 'string',
+      group: 'contact',
+      validation: (rule) => rule.email(),
+    }),
+    defineField({
+      name: 'phone',
+      title: 'Phone',
+      type: 'string',
+      group: 'contact',
+      description: 'Optional. Leave empty to keep it private.',
+    }),
+    {...urlField('primaryWebsite', 'Primary professional website', 'Your main business website.'), group: 'contact'},
+    defineField({
+      name: 'socialLinks',
+      title: 'Social profiles',
+      type: 'array',
+      group: 'contact',
+      of: [defineArrayMember({type: 'reference', to: [{type: 'socialLink'}]})],
+      description: 'Pick and order the social profiles to display.',
+      validation: (rule) => rule.unique(),
+    }),
+  ],
+  preview: {
+    select: {title: 'fullName', subtitle: 'headline', media: 'profileImage'},
+  },
+})

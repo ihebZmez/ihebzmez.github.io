@@ -1,0 +1,170 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-ink-950: #08090b;
+  --color-ink-900: #0c0d10;
+  --color-ink-850: #111317;
+  --color-ink-800: #16191e;
+  --color-ink-700: #1f232a;
+  --color-line: rgb(255 255 255 / 0.07);
+  --color-line-strong: rgb(255 255 255 / 0.14);
+  --color-fg: #ecedef;
+  --color-fg-soft: #b7bbc3;
+  --color-muted: #7f8590;
+  --color-accent: #5eead4;
+  --color-accent-strong: #2dd4bf;
+  --color-accent-soft: rgb(94 234 212 / 0.12);
+  --color-warm: #fbbf77;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-display: 'Bricolage Grotesque Variable', var(--font-geist-sans), ui-sans-serif, sans-serif;
+
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --nav-height: 4.25rem;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--nav-height) + 1rem);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    @apply bg-ink-900 font-sans text-fg antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: rgb(94 234 212 / 0.28);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+@utility container-page {
+  @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+}
+
+@utility eyebrow {
+  @apply font-mono text-[0.72rem] tracking-[0.18em] text-accent uppercase;
+}
+
+@utility card {
+  @apply rounded-2xl border border-line bg-ink-850/70;
+}
+
+@utility chip {
+  @apply inline-flex items-center rounded-full border border-line bg-white/[0.03] px-2.5 py-1 font-mono text-[0.7rem] text-fg-soft;
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-[background-color,border-color,color,transform] duration-300 ease-out-quart active:scale-[0.98];
+}
+
+@utility btn-primary {
+  @apply btn bg-accent text-ink-950 hover:bg-white;
+}
+
+@utility btn-ghost {
+  @apply btn border border-line-strong text-fg hover:border-accent/60 hover:text-accent;
+}
+
+@layer components {
+
+
+
+
+
+
+
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.35s var(--ease-out-quart);
+  }
+
+  .link-underline:hover {
+    background-size: 100% 1px;
+  }
+
+  /* Subtle engineering grid used behind the hero. */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, black 30%, transparent 80%);
+  }
+
+  .noise::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Portable Text typography */
+  .prose-portfolio {
+    @apply space-y-4 text-[0.98rem] leading-relaxed text-fg-soft;
+  }
+  .prose-portfolio h3 {
+    @apply pt-2 font-display text-xl font-semibold text-fg;
+  }
+  .prose-portfolio h4 {
+    @apply pt-1 text-base font-semibold text-fg;
+  }
+  .prose-portfolio a {
+    @apply text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent;
+  }
+  .prose-portfolio ul {
+    @apply list-none space-y-2 pl-0;
+  }
+  .prose-portfolio ul > li {
+    @apply relative pl-5;
+  }
+  .prose-portfolio ul > li::before {
+    content: '';
+    @apply absolute top-[0.7em] left-0 h-1.5 w-1.5 rounded-full bg-accent/70;
+  }
+  .prose-portfolio ol {
+    @apply list-decimal space-y-2 pl-5 marker:text-muted;
+  }
+  .prose-portfolio blockquote {
+    @apply border-l-2 border-accent/50 pl-4 text-fg italic;
+  }
+  .prose-portfolio code {
+    @apply rounded bg-white/[0.06] px-1.5 py-0.5 font-mono text-[0.85em] text-fg;
+  }
+  .prose-portfolio strong {
+    @apply font-semibold text-fg;
+  }
+}
+
+/* Elements animated by GSAP start hidden only when JS + motion are available. */
+html.js-motion [data-reveal] {
+  opacity: 0;
+}
+html.js-motion [data-hero] {
+  opacity: 0;
+}

@@ -1,0 +1,41 @@
+{
+  "name": "ihebzmerli-portfolio-web",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Static Next.js frontend for https://ihebzmerli.github.io",
+  "license": "UNLICENSED",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "postbuild": "node -e \"require('fs').rmSync('out/projects/__empty__',{recursive:true,force:true})\"",
+    "preview": "npx serve@latest out",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --max-warnings 0",
+    "check": "npm run typecheck && npm run lint && npm run build"
+  },
+  "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
+    "@gsap/react": "^2.1.2",
+    "@portabletext/react": "^8.0.2",
+    "@sanity/client": "^8.18.0",
+    "@sanity/image-url": "^2.2.0",
+    "geist": "^1.10.0",
+    "gsap": "^3.15.1",
+    "lucide-react": "^1.93.0",
+    "next": "^16.5.2",
+    "next-sanity": "^13.5.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^22",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.2",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~6.0.3"
+  }
+}

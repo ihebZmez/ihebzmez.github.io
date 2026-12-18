@@ -1,0 +1,39 @@
+{
+  "name": "ihebzmerli-portfolio-studio",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Sanity Studio for the ihebzmerli.github.io developer portfolio",
+  "type": "module",
+  "main": "package.json",
+  "license": "UNLICENSED",
+  "scripts": {
+    "dev": "sanity dev",
+    "start": "sanity start",
+    "build": "sanity build",
+    "deploy": "sanity deploy",
+    "deploy-graphql": "sanity graphql deploy",
+    "schema:deploy": "sanity schemas deploy",
+    "schema:extract": "sanity schemas extract --path ./schema.json",
+    "typegen": "sanity schemas extract --path ./schema.json && sanity typegen generate",
+    "seed": "sanity datasets import ./seed/initial-content.ndjson --dataset production --missing",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@sanity/icons": "^5.4.1",
+    "@sanity/orderable-document-list": "^3.0.2",
+    "@sanity/ui": "^4.4.16",
+    "@sanity/vision": "^7.1.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sanity": "^7.1.0",
+    "styled-components": "^6.7.0"
+  },
+  "devDependencies": {
+    "@sanity/eslint-config-studio": "^7.0.0",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "eslint": "^10.0.0",
+    "typescript": "~6.0.3"
+  }
+}
