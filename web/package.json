@@ -1,8 +1,8 @@
 {
-  "name": "ihebzmerli-portfolio-web",
+  "name": "ihebzmez-portfolio-web",
   "private": true,
   "version": "1.0.0",
-  "description": "Static Next.js frontend for https://ihebzmerli.github.io",
+  "description": "Static Next.js frontend for https://ihebzmez.github.io",
   "license": "UNLICENSED",
   "scripts": {
     "dev": "next dev",

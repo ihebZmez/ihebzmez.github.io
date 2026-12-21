@@ -1,8 +1,8 @@
-# ihebzmerli.github.io
+# ihebzmez.github.io
 
 Developer portfolio of **Iheb Zmerli**: full-stack developer, software engineer, and DevOps and infrastructure engineer.
 
-- **Website:** https://ihebzmerli.github.io (static export on GitHub Pages)
+- **Website:** https://ihebzmez.github.io (static export on GitHub Pages)
 - **CMS:** Sanity Studio, hosted by Sanity at `https://<hostname>.sanity.studio`
 
 All portfolio content (profile, experience, projects, skills, certifications, education, links, SEO) lives in Sanity. React components contain no hardcoded content. The site is generated at **build time**, so GitHub Pages only serves static files and no Node.js server runs in production.
@@ -33,7 +33,7 @@ All portfolio content (profile, experience, projects, skills, certifications, ed
 ## Architecture
 
 ```text
-ihebzmerli.github.io/
+ihebzmez.github.io/
 ├── web/                         Next.js App Router frontend (static export)
 │   ├── app/                     Routes: /, /projects/[slug]/, sitemap.xml, robots.txt, 404
 │   ├── components/
@@ -73,16 +73,16 @@ Editor ──publish──▶ Sanity Content Lake ──(webhook, optional)─�
 
 **Key decisions**
 
-| Concern | Choice |
-| --- | --- |
-| Hosting | GitHub Pages, so `output: 'export'`. No Server Actions, ISR, API routes, Draft Mode or runtime auth. |
-| Content | Fetched once per build with the `published` perspective. Drafts never reach the site. |
-| Images | Sanity image CDN through a custom `next/image` loader, so responsive `srcset`, WebP/AVIF, LQIP blur and lazy loading work without an image server. |
-| Project pages | Pre-rendered with `generateStaticParams` and per-page `generateMetadata`. |
-| Types | Sanity TypeGen generates `web/types/sanity.types.ts` from the schema and the GROQ queries. |
-| Animations | GSAP and ScrollTrigger through `@gsap/react`. There is one controller per page, one `ScrollTrigger.batch` for every reveal, and one scrubbed timeline trigger. All of it runs inside `gsap.matchMedia`, so `prefers-reduced-motion` is respected and everything is reverted on unmount. |
-| Contact form | Formspree or Web3Forms, posted directly from the browser. There is no backend. |
-| Empty content | Sections with no published content are hidden, along with their navigation links. |
+| Concern       | Choice                                                                                                                                                                                                                                                                                  |
+| ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Hosting       | GitHub Pages, so `output: 'export'`. No Server Actions, ISR, API routes, Draft Mode or runtime auth.                                                                                                                                                                                    |
+| Content       | Fetched once per build with the `published` perspective. Drafts never reach the site.                                                                                                                                                                                                   |
+| Images        | Sanity image CDN through a custom `next/image` loader, so responsive `srcset`, WebP/AVIF, LQIP blur and lazy loading work without an image server.                                                                                                                                      |
+| Project pages | Pre-rendered with `generateStaticParams` and per-page `generateMetadata`.                                                                                                                                                                                                               |
+| Types         | Sanity TypeGen generates `web/types/sanity.types.ts` from the schema and the GROQ queries.                                                                                                                                                                                              |
+| Animations    | GSAP and ScrollTrigger through `@gsap/react`. There is one controller per page, one `ScrollTrigger.batch` for every reveal, and one scrubbed timeline trigger. All of it runs inside `gsap.matchMedia`, so `prefers-reduced-motion` is respected and everything is reverted on unmount. |
+| Contact form  | Formspree or Web3Forms, posted directly from the browser. There is no backend.                                                                                                                                                                                                          |
+| Empty content | Sections with no published content are hidden, along with their navigation links.                                                                                                                                                                                                       |
 
 ---
 
@@ -90,7 +90,7 @@ Editor ──publish──▶ Sanity Content Lake ──(webhook, optional)─�
 
 - **Node.js 22 LTS** (see `.nvmrc`) and npm 10+
 - A **Sanity account**: https://www.sanity.io (the free plan is enough)
-- A **GitHub account** named `ihebzmerli`
+- A **GitHub account** named `ihebzmez`
 - Git
 
 ---
@@ -98,8 +98,8 @@ Editor ──publish──▶ Sanity Content Lake ──(webhook, optional)─�
 ## Local installation
 
 ```bash
-git clone https://github.com/ihebzmerli/ihebzmerli.github.io.git
-cd ihebzmerli.github.io
+git clone https://github.com/ihebzmez/ihebzmez.github.io.git
+cd ihebzmez.github.io
 
 # Frontend
 cd web
@@ -135,7 +135,7 @@ Each app has its own `package.json` and `package-lock.json`. The two apps are fu
 
 ## Dataset configuration
 
-The site uses a **public, read-only** `production` dataset. In a public dataset, anyone can *read* published documents, but only authenticated Studio users or tokens can *write*. This is the recommended setup for public portfolio content, and the frontend needs no token.
+The site uses a **public, read-only** `production` dataset. In a public dataset, anyone can _read_ published documents, but only authenticated Studio users or tokens can _write_. This is the recommended setup for public portfolio content, and the frontend needs no token.
 
 ```bash
 cd studio
@@ -187,7 +187,7 @@ npm run dev      # local Studio at http://localhost:3333
 npm run deploy   # builds and deploys to https://<hostname>.sanity.studio
 ```
 
-`sanity.cli.ts` uses `ihebzmerli` as the hostname by default. If it is taken, set `SANITY_STUDIO_HOSTNAME` in `studio/.env`, or pick a name when the CLI prompts you. After the first deploy, invite collaborators from sanity.io/manage → Members.
+`sanity.cli.ts` uses `ihebzmez` as the hostname by default. If it is taken, set `SANITY_STUDIO_HOSTNAME` in `studio/.env`, or pick a name when the CLI prompts you. After the first deploy, invite collaborators from sanity.io/manage → Members.
 
 The Studio includes:
 
@@ -215,17 +215,17 @@ Content changes in Sanity appear in `npm run dev` after a page refresh. In produ
 
 ## Content management
 
-| Studio menu | What it controls on the site |
-| --- | --- |
-| **Profile** | Hero (name, title, rotating roles, intro, availability badge, optional stats, CV button), contact details, social links, JSON-LD `Person` |
-| **Site settings** | Meta title and description, keywords, Open Graph image, brand text, section headings and intros, footer note, contact form provider |
-| **Experience** | Vertical career timeline: company, title, type, location, dates, current-position indicator, description, responsibilities, technologies, logo |
-| **Education** | Education list. It is hidden when empty. |
-| **Certifications & training** | Certifications, professional training and technical achievements, grouped by type. Each group is hidden when empty. |
-| **Projects** | Cards, category filter and one static page per project (overview, problem and objectives, solution and architecture, features, screenshots, results, links) |
-| **Project categories** | Filter buttons. Only categories that have visible projects are shown. |
-| **Skills** | Skill category cards: title, description, icon and technologies |
-| **Social links** | Reusable links referenced from the Profile |
+| Studio menu                   | What it controls on the site                                                                                                                                |
+| ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Profile**                   | Hero (name, title, rotating roles, intro, availability badge, optional stats, CV button), contact details, social links, JSON-LD `Person`                   |
+| **Site settings**             | Meta title and description, keywords, Open Graph image, brand text, section headings and intros, footer note, contact form provider                         |
+| **Experience**                | Vertical career timeline: company, title, type, location, dates, current-position indicator, description, responsibilities, technologies, logo              |
+| **Education**                 | Education list. It is hidden when empty.                                                                                                                    |
+| **Certifications & training** | Certifications, professional training and technical achievements, grouped by type. Each group is hidden when empty.                                         |
+| **Projects**                  | Cards, category filter and one static page per project (overview, problem and objectives, solution and architecture, features, screenshots, results, links) |
+| **Project categories**        | Filter buttons. Only categories that have visible projects are shown.                                                                                       |
+| **Skills**                    | Skill category cards: title, description, icon and technologies                                                                                             |
+| **Social links**              | Reusable links referenced from the Profile                                                                                                                  |
 
 Rules built into the schemas:
 
@@ -253,25 +253,25 @@ Both values are designed to be public. Turn on **Enable contact form** and redep
 
 ### `web/.env.local` (see `web/.env.example`)
 
-| Variable | Required | Exposed to browser | Description |
-| --- | --- | --- | --- |
-| `NEXT_PUBLIC_SANITY_PROJECT_ID` | Yes in CI | Yes (not a secret) | Sanity project ID |
-| `NEXT_PUBLIC_SANITY_DATASET` | No (`production`) | Yes | Dataset name |
-| `NEXT_PUBLIC_SANITY_API_VERSION` | No (`2025-02-19`) | Yes | API version date `YYYY-MM-DD` |
-| `NEXT_PUBLIC_SITE_URL` | No (`https://ihebzmerli.github.io`) | Yes | Canonical URL (sitemap, OG, canonical tags) |
-| `NEXT_PUBLIC_BASE_PATH` | No (empty) | Yes | Leave empty for `<user>.github.io`. Use `/repo` for project pages. |
-| `SANITY_API_READ_TOKEN` | Only for private datasets | **No** | Viewer token used during the build only |
-| `REQUIRE_SANITY` | No | No | `true` makes the build fail when Sanity isn't configured |
+| Variable                         | Required                          | Exposed to browser | Description                                                        |
+| -------------------------------- | --------------------------------- | ------------------ | ------------------------------------------------------------------ |
+| `NEXT_PUBLIC_SANITY_PROJECT_ID`  | Yes in CI                         | Yes (not a secret) | Sanity project ID                                                  |
+| `NEXT_PUBLIC_SANITY_DATASET`     | No (`production`)                 | Yes                | Dataset name                                                       |
+| `NEXT_PUBLIC_SANITY_API_VERSION` | No (`2025-02-19`)                 | Yes                | API version date `YYYY-MM-DD`                                      |
+| `NEXT_PUBLIC_SITE_URL`           | No (`https://ihebzmez.github.io`) | Yes                | Canonical URL (sitemap, OG, canonical tags)                        |
+| `NEXT_PUBLIC_BASE_PATH`          | No (empty)                        | Yes                | Leave empty for `<user>.github.io`. Use `/repo` for project pages. |
+| `SANITY_API_READ_TOKEN`          | Only for private datasets         | **No**             | Viewer token used during the build only                            |
+| `REQUIRE_SANITY`                 | No                                | No                 | `true` makes the build fail when Sanity isn't configured           |
 
 All values are validated in `web/lib/env.ts`. An invalid value fails the build with a clear message.
 
 ### `studio/.env` (see `studio/.env.example`)
 
-| Variable | Description |
-| --- | --- |
-| `SANITY_STUDIO_PROJECT_ID` | Sanity project ID |
-| `SANITY_STUDIO_DATASET` | Dataset (default `production`) |
-| `SANITY_STUDIO_HOSTNAME` | Optional `sanity deploy` hostname |
+| Variable                   | Description                       |
+| -------------------------- | --------------------------------- |
+| `SANITY_STUDIO_PROJECT_ID` | Sanity project ID                 |
+| `SANITY_STUDIO_DATASET`    | Dataset (default `production`)    |
+| `SANITY_STUDIO_HOSTNAME`   | Optional `sanity deploy` hostname |
 
 > Never put write tokens in any `NEXT_PUBLIC_*` variable or in frontend code. `.env` files are git-ignored. Only the `.env.example` files are committed.
 
@@ -279,14 +279,14 @@ All values are validated in `web/lib/env.ts`. An invalid value fails the build w
 
 ## GitHub repository setup
 
-1. Create a **public** repository named exactly **`ihebzmerli.github.io`** under the `ihebzmerli` account. That name makes the site live at the root URL `https://ihebzmerli.github.io`.
+1. Create a **public** repository named exactly **`ihebzmez.github.io`** under the `ihebzmez` account. That name makes the site live at the root URL `https://ihebzmez.github.io`.
 2. Push the project:
    ```bash
    git init
    git add .
    git commit -m "Initial portfolio"
    git branch -M main
-   git remote add origin https://github.com/ihebzmerli/ihebzmerli.github.io.git
+   git remote add origin https://github.com/ihebzmez/ihebzmez.github.io.git
    git push -u origin main
    ```
 3. Go to **Settings → Secrets and variables → Actions**.
@@ -313,7 +313,7 @@ All values are validated in `web/lib/env.ts`. An invalid value fails the build w
 `.github/workflows/deploy-pages.yml` runs on:
 
 - **push to `main`** that touches `web/**` or the workflow
-- **manual run**: Actions → *Deploy portfolio to GitHub Pages* → **Run workflow**
+- **manual run**: Actions → _Deploy portfolio to GitHub Pages_ → **Run workflow**
 - **`repository_dispatch`** with type `sanity-content-published`, sent by the Sanity webhook below
 
 Steps: checkout → Node 22 with npm cache → configure Pages → restore the `.next/cache` → `npm ci` → type check → lint → `next build` (fetches **published** content from Sanity) → upload `web/out` → deploy with `actions/deploy-pages`.
@@ -323,11 +323,11 @@ Steps: checkout → Node 22 with npm cache → configure Pages → restore the `
 GitHub's `repository_dispatch` API needs an authenticated request. The token is stored **only in Sanity's webhook settings** and never in the website.
 
 1. **Create a fine-grained GitHub token.** Go to GitHub → Settings → Developer settings → Personal access tokens → Fine-grained.
-   - Repository access: **only** `ihebzmerli/ihebzmerli.github.io`
+   - Repository access: **only** `ihebzmez/ihebzmez.github.io`
    - Permissions: **Contents: Read and write** (needed for `repository_dispatch`). Nothing else.
    - Give it a sensible expiry date and set a reminder to rotate it.
 2. **Create the webhook in Sanity.** Go to sanity.io/manage → your project → API → Webhooks → **Create webhook**.
-   - **URL:** `https://api.github.com/repos/ihebzmerli/ihebzmerli.github.io/dispatches`
+   - **URL:** `https://api.github.com/repos/ihebzmez/ihebzmez.github.io/dispatches`
    - **Dataset:** `production`
    - **Trigger on:** Create, Update, Delete
    - **Filter:** `_type in ["profile","siteSettings","experience","project","projectCategory","skillCategory","certification","education","socialLink"]`
@@ -346,7 +346,7 @@ To test it without Sanity:
 curl -X POST \
   -H "Authorization: Bearer $GITHUB_TOKEN" \
   -H "Accept: application/vnd.github+json" \
-  https://api.github.com/repos/ihebzmerli/ihebzmerli.github.io/dispatches \
+  https://api.github.com/repos/ihebzmez/ihebzmez.github.io/dispatches \
   -d '{"event_type":"sanity-content-published"}'
 ```
 
@@ -359,7 +359,7 @@ curl -X POST \
 1. Edit the content in the Studio and click **Publish**. Drafts are never deployed.
 2. Start a deployment, either way:
    - **Automatically,** if the webhook above is configured. The site updates in about 1–3 minutes.
-   - **Manually:** GitHub → Actions → *Deploy portfolio to GitHub Pages* → **Run workflow**.
+   - **Manually:** GitHub → Actions → _Deploy portfolio to GitHub Pages_ → **Run workflow**.
 3. Hard-refresh the site after the workflow finishes. GitHub Pages caches for up to about 10 minutes.
 
 ---
@@ -383,14 +383,14 @@ npx sanity schemas validate
 
 ## Troubleshooting
 
-| Problem | Fix |
-| --- | --- |
-| `REQUIRE_SANITY is enabled but NEXT_PUBLIC_SANITY_PROJECT_ID is not set` | Add the `SANITY_PROJECT_ID` repository **variable**. |
-| Build error `Failed to fetch content` | Check the project ID and dataset. If the dataset is private, add `SANITY_API_READ_TOKEN`. |
-| Studio says `Missing SANITY_STUDIO_PROJECT_ID` | Create `studio/.env` from `.env.example`. |
-| CSS or JS returns 404 on Pages | Pages **Source** must be **GitHub Actions**. Keep `.nojekyll` in `web/public`. |
-| A project page is missing | The project needs a slug, **Show on website** turned on, must be **published**, and needs a redeploy. |
-| Types are out of date after a schema change | Run `cd studio && npm run typegen` and commit `web/types/sanity.types.ts`. |
+| Problem                                                                  | Fix                                                                                                   |
+| ------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------- |
+| `REQUIRE_SANITY is enabled but NEXT_PUBLIC_SANITY_PROJECT_ID is not set` | Add the `SANITY_PROJECT_ID` repository **variable**.                                                  |
+| Build error `Failed to fetch content`                                    | Check the project ID and dataset. If the dataset is private, add `SANITY_API_READ_TOKEN`.             |
+| Studio says `Missing SANITY_STUDIO_PROJECT_ID`                           | Create `studio/.env` from `.env.example`.                                                             |
+| CSS or JS returns 404 on Pages                                           | Pages **Source** must be **GitHub Actions**. Keep `.nojekyll` in `web/public`.                        |
+| A project page is missing                                                | The project needs a slug, **Show on website** turned on, must be **published**, and needs a redeploy. |
+| Types are out of date after a schema change                              | Run `cd studio && npm run typegen` and commit `web/types/sanity.types.ts`.                            |
 
 ---
 

@@ -1,8 +1,8 @@
 {
-  "name": "ihebzmerli-portfolio-studio",
+  "name": "ihebzmez-portfolio-studio",
   "private": true,
   "version": "1.0.0",
-  "description": "Sanity Studio for the ihebzmerli.github.io developer portfolio",
+  "description": "Sanity Studio for the ihebzmez.github.io developer portfolio",
   "type": "module",
   "main": "package.json",
   "license": "UNLICENSED",
