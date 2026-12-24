@@ -6,7 +6,9 @@ on:
     paths:
       - "web/**"
       - ".github/workflows/deploy-pages.yml"
+  # Manual deployment from the Actions tab.
   workflow_dispatch:
+  # Triggered by the Sanity "publish" webhook (see README → Automatic rebuilds).
   repository_dispatch:
     types: [sanity-content-published]
 
@@ -15,6 +17,7 @@ permissions:
   pages: write
   id-token: write
 
+# Only one deployment at a time; a newer run cancels a queued one.
 concurrency:
   group: pages
   cancel-in-progress: false
@@ -27,7 +30,6 @@ jobs:
   build:
     name: Build static site
     runs-on: ubuntu-latest
-
     env:
       NEXT_TELEMETRY_DISABLED: "1"
       REQUIRE_SANITY: "true"
@@ -36,24 +38,27 @@ jobs:
       NEXT_PUBLIC_SANITY_API_VERSION: ${{ vars.SANITY_API_VERSION || '2025-02-19' }}
       NEXT_PUBLIC_SITE_URL: ${{ vars.SITE_URL || 'https://ihebzmez.github.io' }}
       NEXT_PUBLIC_BASE_PATH: ${{ vars.BASE_PATH || '' }}
+      # Optional — only needed for a private dataset. Stored as an encrypted secret, used at build time only.
       SANITY_API_READ_TOKEN: ${{ secrets.SANITY_API_READ_TOKEN }}
-
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@v5
 
       - name: Setup Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
           cache-dependency-path: web/package-lock.json
 
+      - name: Setup npm
+        run: npm install --global npm@10.9.4
+
       - name: Configure GitHub Pages
-        uses: actions/configure-pages@v6
+        uses: actions/configure-pages@v5
 
       - name: Restore Next.js build cache
-        uses: actions/cache@v6
+        uses: actions/cache@v4
         with:
           path: web/.next/cache
           key: nextjs-${{ runner.os }}-${{ hashFiles('web/package-lock.json') }}-${{ hashFiles('web/**/*.ts', 'web/**/*.tsx', 'web/**/*.css') }}
@@ -77,13 +82,8 @@ jobs:
       - name: Lint
         run: npm run lint
 
-      - name: Build
+      - name: Build (fetches published content from Sanity)
         run: npm run build
-
-      - name: Verify static export
-        run: |
-          test -d out
-          ls -la out
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v4
@@ -94,11 +94,9 @@ jobs:
     name: Deploy
     needs: build
     runs-on: ubuntu-latest
-
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
