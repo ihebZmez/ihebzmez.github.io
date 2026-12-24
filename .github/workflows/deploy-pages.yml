@@ -51,27 +51,16 @@ jobs:
           cache: npm
           cache-dependency-path: web/package-lock.json
 
-      - name: Setup npm
-        run: npm install --global npm@10.9.4
-
       - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
       - name: Restore Next.js build cache
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: web/.next/cache
           key: nextjs-${{ runner.os }}-${{ hashFiles('web/package-lock.json') }}-${{ hashFiles('web/**/*.ts', 'web/**/*.tsx', 'web/**/*.css') }}
           restore-keys: |
             nextjs-${{ runner.os }}-${{ hashFiles('web/package-lock.json') }}-
-
-      - name: Check Node and npm versions
-        run: |
-          node -v
-          npm -v
-          pwd
-          ls -la
-          npm pkg get name
 
       - name: Install dependencies
         run: npm ci
@@ -86,7 +75,7 @@ jobs:
         run: npm run build
 
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v4
+        uses: actions/upload-pages-artifact@v5
         with:
           path: web/out
 
@@ -100,4 +89,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
